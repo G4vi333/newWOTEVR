@@ -6,6 +6,12 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('',views.index,name='index'),
     path('addproduct/',views.addproduct,name='addproduct'),
+    path('home/',views.home,name='home'),
+    path('pay/',views.lipa_na_mpesa_online,name='pay'),
+    path('callback/',views.callback,name='callback'),
 ]
+
+
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

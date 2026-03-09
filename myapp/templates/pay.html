@@ -1,0 +1,26 @@
+{%extends 'base.html'%}
+{%block title%}Make payment{%endblock%}
+{%block content%}
+<div class="container">
+    <div class="row d-flex justify-content-center align-items-center min-vh-100">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h2 class="text-success text-center">Make Payment</h2>
+                <form action="{%url 'pay'%}" method="POST">
+                    {%csrf_token%}
+                        <div class="mb-3">
+                            <label for="phone">Phone number</label>
+                            <input type="text" name="phone" id="phone" required class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone">Amount</label>
+                            <input type="number" name="amount" id="amount" required class="form-control">
+                        </div>
+                    <button class="btn btn-success w-100" type="submit">Make Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}
